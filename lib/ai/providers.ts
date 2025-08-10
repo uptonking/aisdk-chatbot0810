@@ -2,36 +2,49 @@ import {
   customProvider,
   extractReasoningMiddleware,
   wrapLanguageModel,
-} from 'ai';
-import { xai } from '@ai-sdk/xai';
+} from "ai";
+// import { xai } from "@ai-sdk/xai";
+import { groq } from "@ai-sdk/groq";
 import {
   artifactModel,
   chatModel,
   reasoningModel,
   titleModel,
-} from './models.test';
-import { isTestEnvironment } from '../constants';
+} from "./models.test";
+import { isTestEnvironment } from "../constants";
 
 export const myProvider = isTestEnvironment
   ? customProvider({
       languageModels: {
-        'chat-model': chatModel,
-        'chat-model-reasoning': reasoningModel,
-        'title-model': titleModel,
-        'artifact-model': artifactModel,
+        "chat-model": chatModel,
+        "chat-model-reasoning": reasoningModel,
+        "title-model": titleModel,
+        "artifact-model": artifactModel,
       },
     })
   : customProvider({
+      // languageModels: {
+      //   'chat-model': xai('grok-2-vision-1212'),
+      //   'chat-model-reasoning': wrapLanguageModel({
+      //     model: xai('grok-3-mini-beta'),
+      //     middleware: extractReasoningMiddleware({ tagName: 'think' }),
+      //   }),
+      //   'title-model': xai('grok-2-1212'),
+      //   'artifact-model': xai('grok-2-1212'),
+      // },
+      // imageModels: {
+      //   'small-model': xai.imageModel('grok-2-image'),
+      // },
       languageModels: {
-        'chat-model': xai('grok-2-vision-1212'),
-        'chat-model-reasoning': wrapLanguageModel({
-          model: xai('grok-3-mini-beta'),
-          middleware: extractReasoningMiddleware({ tagName: 'think' }),
+        "chat-model": groq("deepseek-r1-distill-qwen-32b"),
+        "chat-model-reasoning": wrapLanguageModel({
+          model: groq("deepseek-r1-distill-qwen-32b"),
+          middleware: extractReasoningMiddleware({ tagName: "think" }),
         }),
-        'title-model': xai('grok-2-1212'),
-        'artifact-model': xai('grok-2-1212'),
+        "title-model": groq("deepseek-r1-distill-qwen-32b"),
+        "artifact-model": groq("deepseek-r1-distill-qwen-32b"),
       },
-      imageModels: {
-        'small-model': xai.imageModel('grok-2-image'),
-      },
+      // imageModels: {
+      //   "small-model": groq("meta-llama/llama-4-scout-17b-16e-instruct"),
+      // },
     });
