@@ -36,13 +36,13 @@ export const myProvider = isTestEnvironment
       //   'small-model': xai.imageModel('grok-2-image'),
       // },
       languageModels: {
-        "chat-model": groq("deepseek-r1-distill-qwen-32b"),
+        "chat-model": groq("qwen/qwen3-32b"),
         "chat-model-reasoning": wrapLanguageModel({
-          model: groq("deepseek-r1-distill-qwen-32b"),
+          model: groq("qwen/qwen3-32b"),
           middleware: extractReasoningMiddleware({ tagName: "think" }),
         }),
-        "title-model": groq("deepseek-r1-distill-qwen-32b"),
-        "artifact-model": groq("deepseek-r1-distill-qwen-32b"),
+        "title-model": groq("qwen/qwen3-32b"),
+        "artifact-model": groq("qwen/qwen3-32b"),
       },
       // imageModels: {
       //   "small-model": groq("meta-llama/llama-4-scout-17b-16e-instruct"),
