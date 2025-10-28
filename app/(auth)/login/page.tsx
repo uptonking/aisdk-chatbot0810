@@ -70,6 +70,17 @@ export default function Page() {
             </Link>
             {' for free.'}
           </p>
+          <p className="text-center text-sm text-gray-600 mt-2 dark:text-zinc-400">
+            {'Learn more about Vercel AI at '}
+            <a
+              href="https://sdk.vercel.ai/ask"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gray-800 hover:underline dark:text-zinc-200"
+            >
+              Vercel AI Ask
+            </a>
+          </p>
         </AuthForm>
       </div>
     </div>
